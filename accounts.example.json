@@ -1,0 +1,17 @@
+{
+  "telegram": [],
+  "gmail": [],
+  "routing": {
+    "channel_priority": [
+      "telegram",
+      "gmail"
+    ],
+    "default_telegram_account": null,
+    "default_gmail_account": null
+  },
+  "limits": {
+    "max_new_contacts_per_day_per_account": 20,
+    "min_seconds_between_new_contacts": 90,
+    "max_followups_per_lead": 3
+  }
+}
