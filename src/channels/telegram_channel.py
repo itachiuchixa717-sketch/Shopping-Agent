@@ -59,13 +59,7 @@ async def listen(key, auto_process=False):
             "telegram",key,ref,event.raw_text or "",str(event.id)
         )
         print(f"[in] {ref}: {(event.raw_text or '')[:120]}")
-        if auto_process and lead:
-            from ..dialogue import handle_inbound
-            reply=handle_inbound(lead, event.raw_text or "")
-            if reply:
-                await client.send_message(username, reply)
-                db.queue_outbound(lead["id"],"telegram",key,reply,approved=True,is_followup=True)
-                # mark latest queued record sent would require id; omitted from live listener log.
+        # Incoming messages are recorded for review; no automatic replies.
         db.mark_inbound_processed(iid)
 
     print(f"Listening Telegram account {key}. Ctrl+C to stop.")

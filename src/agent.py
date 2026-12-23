@@ -3,9 +3,7 @@ from urllib.parse import urlparse
 from . import db
 from .config import load_accounts
 from .search.serper import search
-from .search.extract import extract_public_contacts
 from .templates import first_message
-from .channels import telegram_channel, gmail_channel
 
 COUNTRY_CODES={
     "узбекистан":"uz","uzbekistan":"uz",
@@ -19,6 +17,7 @@ COUNTRY_CODES={
 }
 
 def search_job(job_id, per_country=8):
+    from .search.extract import extract_public_contacts
     job=db.get_job(job_id)
     if not job: raise ValueError("Job not found")
     countries=[x.strip() for x in (job["countries"] or "").split(",") if x.strip()] or [""]
@@ -64,13 +63,18 @@ def plan_outreach(job_id, auto_approve=False):
         n+=1
     return n
 
-async def send_approved():
-    rows=db.approved_outbound()
-    for r in rows:
+async def send_approved(message_id):
+    # Claim exactly one explicitly approved item; ambiguous failures stay
+    # unsent/unknown and never restart automatic sends.
+    r=db.claim_approved(message_id)
+    if r is None: raise RuntimeError('No matching approved message')
+    for r in [r]:
         try:
             if r["channel"]=="telegram":
+                from .channels import telegram_channel
                 ext=await telegram_channel.send(r["account_key"],r["telegram_username"],r["body"])
             elif r["channel"]=="gmail":
+                from .channels import gmail_channel
                 ext=gmail_channel.send(r["account_key"],r["email"],f"Вопрос по товару: {r['title']}",r["body"])
             else:
                 raise RuntimeError("Unsupported channel")
@@ -79,5 +83,5 @@ async def send_approved():
             print("sent",r["id"])
             await asyncio.sleep(2)
         except Exception as exc:
-            db.mark_outbound(r["id"],"failed",error=str(exc))
+            db.mark_outbound(r["id"],"unknown",error="Delivery not confirmed; review manually")
             print("failed",r["id"],exc)

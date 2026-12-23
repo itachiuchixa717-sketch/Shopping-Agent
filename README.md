@@ -1,4 +1,6 @@
-# Shopping Agent v2
+# Shopping Agent v2 — recovery
+
+**Актуальный запуск и границы текущей версии: [DEMO.md](DEMO.md).** Дважды нажмите START_DEMO.bat для изолированной учебной панели без ключей. Предыдущая инструкция ниже описывает исходный проект; новое сравнение предложений не требует установки пакетов.
 
 Локальный агент-помощник для поиска публичных предложений товаров и первичной переписки с продавцами.
 
@@ -100,8 +102,8 @@ python -m src.app jobs
 Поиск:
 
 ```bat
-python -m src.app search-job --id 1
-python -m src.app leads --job 1
+python -m src.app search-offers --id 1
+python -m src.app compare-offers --job 1
 ```
 
 Создать сообщения продавцам, НО не отправлять:
@@ -114,8 +116,8 @@ python -m src.app outbox --status pending
 Подтвердить:
 
 ```bat
-python -m src.app approve --all
-python -m src.app send-approved
+python -m src.app approve --id 1
+python -m src.app send-approved --id 1
 ```
 
 Слушать Telegram:
@@ -124,10 +126,10 @@ python -m src.app send-approved
 python -m src.app listen-telegram --account tg_main
 ```
 
-Экспериментальный автоматический ответ после ответа продавца:
+Автоматический ответ отключён в восстановленной версии. Прослушивание только сохраняет входящие:
 
 ```bat
-python -m src.app listen-telegram --account tg_main --auto-process
+python -m src.app listen-telegram --account tg_main
 ```
 
 На первом тесте лучше запускать **без** `--auto-process`, чтобы сначала посмотреть входящие самому.

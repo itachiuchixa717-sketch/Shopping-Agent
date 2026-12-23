@@ -5,10 +5,17 @@ from .config import db_path
 def now():
     return datetime.now(timezone.utc).isoformat()
 
+class ClosingConnection(sqlite3.Connection):
+    def __exit__(self, exc_type, exc_value, traceback):
+        try:
+            return super().__exit__(exc_type, exc_value, traceback)
+        finally:
+            self.close()
+
 def connect():
     p = db_path()
     p.parent.mkdir(parents=True, exist_ok=True)
-    c = sqlite3.connect(p)
+    c = sqlite3.connect(p, factory=ClosingConnection)
     c.row_factory = sqlite3.Row
     c.execute("PRAGMA foreign_keys=ON")
     return c
@@ -212,3 +219,11 @@ def set_lead_stage(lead_id, stage, status=None, wallet_address=None, wallet_netw
 def mark_inbound_processed(iid):
     with connect() as c:
         c.execute("UPDATE inbound_messages SET processed=1 WHERE id=?",(iid,))
+
+def claim_approved(mid):
+    with connect() as c:
+        cur=c.execute("UPDATE outbound_messages SET status='sending' WHERE id=? AND status='approved'",(mid,))
+        if cur.rowcount != 1:return None
+        return c.execute("""SELECT o.*, l.title,l.url,l.telegram_username,l.email
+                           FROM outbound_messages o JOIN leads l ON l.id=o.lead_id
+                           WHERE o.id=?""",(mid,)).fetchone()
