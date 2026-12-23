@@ -1,0 +1,372 @@
+{
+  "scope": "historical source reconstruction only; not final checkout",
+  "records": [
+    {
+      "path": "src/search/extract.py",
+      "date": "2026-09-16T16:07:04Z",
+      "kind": "update",
+      "archive_status": "reconstructed_source_or_test_saved"
+    },
+    {
+      "path": "src/dashboard.py",
+      "date": "2026-09-21T13:38:51Z",
+      "kind": "add",
+      "archive_status": "reconstructed_source_or_test_saved"
+    },
+    {
+      "path": "src/dashboard.py",
+      "date": "2026-09-21T13:43:22Z",
+      "kind": "update",
+      "archive_status": "reconstructed_source_or_test_saved"
+    },
+    {
+      "path": "src/dashboard.py",
+      "date": "2026-09-21T13:47:23Z",
+      "kind": "update",
+      "archive_status": "reconstructed_source_or_test_saved"
+    },
+    {
+      "path": "src/dashboard.py",
+      "date": "2026-09-21T13:50:13Z",
+      "kind": "update",
+      "archive_status": "reconstructed_source_or_test_saved"
+    },
+    {
+      "path": "src/dashboard.py",
+      "date": "2026-09-21T13:52:45Z",
+      "kind": "update",
+      "archive_status": "reconstructed_source_or_test_saved"
+    },
+    {
+      "path": "src/search/provider.py",
+      "date": "2026-09-21T14:04:10Z",
+      "kind": "add",
+      "archive_status": "reconstructed_source_or_test_saved"
+    },
+    {
+      "path": "tests/test_provider.py",
+      "date": "2026-09-21T14:04:10Z",
+      "kind": "add",
+      "archive_status": "reconstructed_source_or_test_saved"
+    },
+    {
+      "path": "src/search/qualify.py",
+      "date": "2026-09-21T14:04:25Z",
+      "kind": "add",
+      "archive_status": "source_not_saved_access_denied"
+    },
+    {
+      "path": "src/search/queries.py",
+      "date": "2026-09-21T18:36:38Z",
+      "kind": "add",
+      "archive_status": "reconstructed_source_or_test_saved"
+    },
+    {
+      "path": "src/search/settings.py",
+      "date": "2026-09-21T18:36:38Z",
+      "kind": "add",
+      "archive_status": "reconstructed_source_or_test_saved"
+    },
+    {
+      "path": "src/search/qualify.py",
+      "date": "2026-09-21T18:36:38Z",
+      "kind": "update",
+      "archive_status": "source_not_saved_access_denied"
+    },
+    {
+      "path": "src/dashboard.py",
+      "date": "2026-09-21T18:36:38Z",
+      "kind": "update",
+      "archive_status": "reconstructed_source_or_test_saved"
+    },
+    {
+      "path": "src/dashboard.py",
+      "date": "2026-09-21T18:36:38Z",
+      "kind": "update",
+      "archive_status": "reconstructed_source_or_test_saved"
+    },
+    {
+      "path": "src/dashboard.py",
+      "date": "2026-09-21T18:36:38Z",
+      "kind": "update",
+      "archive_status": "reconstructed_source_or_test_saved"
+    },
+    {
+      "path": "src/search/provider.py",
+      "date": "2026-09-21T18:36:38Z",
+      "kind": "update",
+      "archive_status": "reconstructed_source_or_test_saved"
+    },
+    {
+      "path": "src/search/queries.py",
+      "date": "2026-09-21T18:36:38Z",
+      "kind": "update",
+      "archive_status": "reconstructed_source_or_test_saved"
+    },
+    {
+      "path": "tests/test_discovery.py",
+      "date": "2026-09-21T18:36:38Z",
+      "kind": "add",
+      "archive_status": "reconstructed_source_or_test_saved"
+    },
+    {
+      "path": "src/search/qualify.py",
+      "date": "2026-09-21T18:36:38Z",
+      "kind": "update",
+      "archive_status": "source_not_saved_access_denied"
+    },
+    {
+      "path": "src/search/qualify.py",
+      "date": "2026-09-21T18:36:38Z",
+      "kind": "update",
+      "archive_status": "source_not_saved_access_denied"
+    },
+    {
+      "path": "src/dashboard.py",
+      "date": "2026-09-21T18:36:38Z",
+      "kind": "update",
+      "archive_status": "reconstructed_source_or_test_saved"
+    },
+    {
+      "path": "tests/test_qualify.py",
+      "date": "2026-09-21T18:45:12Z",
+      "kind": "add",
+      "archive_status": "reconstructed_source_or_test_saved"
+    },
+    {
+      "path": "tests/test_qualify.py",
+      "date": "2026-09-21T18:49:44Z",
+      "kind": "update",
+      "archive_status": "reconstructed_source_or_test_saved"
+    },
+    {
+      "path": "src/dashboard.py",
+      "date": "2026-10-02T08:51:55Z",
+      "kind": "update",
+      "archive_status": "reconstructed_source_or_test_saved"
+    },
+    {
+      "path": "src/search/settings.py",
+      "date": "2026-10-02T08:51:55Z",
+      "kind": "update",
+      "archive_status": "reconstructed_source_or_test_saved"
+    },
+    {
+      "path": "src/search/catalog.py",
+      "date": "2026-12-15T08:46:34Z",
+      "kind": "add",
+      "archive_status": "reconstructed_source_or_test_saved"
+    },
+    {
+      "path": "src/search/catalog.py",
+      "date": "2026-12-15T08:46:34Z",
+      "kind": "update",
+      "archive_status": "reconstructed_source_or_test_saved"
+    },
+    {
+      "path": "tests/test_catalog.py",
+      "date": "2026-12-15T08:46:34Z",
+      "kind": "add",
+      "archive_status": "reconstructed_source_or_test_saved"
+    },
+    {
+      "path": "src/search/catalog.py",
+      "date": "2026-12-15T08:46:34Z",
+      "kind": "update",
+      "archive_status": "reconstructed_source_or_test_saved"
+    },
+    {
+      "path": "tests/test_catalog.py",
+      "date": "2026-12-15T08:46:34Z",
+      "kind": "update",
+      "archive_status": "reconstructed_source_or_test_saved"
+    },
+    {
+      "path": "src/search/catalog.py",
+      "date": "2026-12-15T08:46:34Z",
+      "kind": "update",
+      "archive_status": "reconstructed_source_or_test_saved"
+    },
+    {
+      "path": "tests/test_catalog.py",
+      "date": "2026-12-15T08:46:34Z",
+      "kind": "update",
+      "archive_status": "reconstructed_source_or_test_saved"
+    },
+    {
+      "path": "src/search/regional.py",
+      "date": "2026-12-15T08:47:28Z",
+      "kind": "add",
+      "archive_status": "reconstructed_source_or_test_saved"
+    },
+    {
+      "path": "src/search/regional.py",
+      "date": "2026-12-15T08:47:28Z",
+      "kind": "update",
+      "archive_status": "reconstructed_source_or_test_saved"
+    },
+    {
+      "path": "tests/test_regional.py",
+      "date": "2026-12-15T08:47:28Z",
+      "kind": "add",
+      "archive_status": "reconstructed_source_or_test_saved"
+    },
+    {
+      "path": "src/search/qualify.py",
+      "date": "2026-12-15T08:49:22Z",
+      "kind": "update",
+      "archive_status": "source_not_saved_access_denied"
+    },
+    {
+      "path": "src/search/qualify.py",
+      "date": "2026-12-15T08:49:22Z",
+      "kind": "update",
+      "archive_status": "source_not_saved_access_denied"
+    },
+    {
+      "path": "src/search/qualify.py",
+      "date": "2026-12-15T08:49:22Z",
+      "kind": "update",
+      "archive_status": "source_not_saved_access_denied"
+    },
+    {
+      "path": "tests/test_qualify.py",
+      "date": "2026-12-15T08:49:22Z",
+      "kind": "update",
+      "archive_status": "reconstructed_source_or_test_saved"
+    },
+    {
+      "path": "src/search/qualify.py",
+      "date": "2026-12-15T08:49:22Z",
+      "kind": "update",
+      "archive_status": "source_not_saved_access_denied"
+    },
+    {
+      "path": "src/search/qualify.py",
+      "date": "2026-12-15T08:49:22Z",
+      "kind": "update",
+      "archive_status": "source_not_saved_access_denied"
+    },
+    {
+      "path": "tests/test_qualify.py",
+      "date": "2026-12-15T08:49:22Z",
+      "kind": "update",
+      "archive_status": "reconstructed_source_or_test_saved"
+    },
+    {
+      "path": "src/search/imports.py",
+      "date": "2026-12-15T08:51:50Z",
+      "kind": "add",
+      "archive_status": "reconstructed_source_or_test_saved"
+    },
+    {
+      "path": "tests/test_imports.py",
+      "date": "2026-12-15T08:51:50Z",
+      "kind": "add",
+      "archive_status": "reconstructed_source_or_test_saved"
+    },
+    {
+      "path": "src/search/imports.py",
+      "date": "2026-12-15T08:51:50Z",
+      "kind": "update",
+      "archive_status": "reconstructed_source_or_test_saved"
+    },
+    {
+      "path": "tests/test_imports.py",
+      "date": "2026-12-15T08:51:50Z",
+      "kind": "update",
+      "archive_status": "reconstructed_source_or_test_saved"
+    },
+    {
+      "path": "src/search/catalog.py",
+      "date": "2026-12-15T08:51:56Z",
+      "kind": "update",
+      "archive_status": "reconstructed_source_or_test_saved"
+    },
+    {
+      "path": "src/search/catalog.py",
+      "date": "2026-12-15T08:51:56Z",
+      "kind": "update",
+      "archive_status": "reconstructed_source_or_test_saved"
+    },
+    {
+      "path": "tests/test_catalog.py",
+      "date": "2026-12-15T08:51:56Z",
+      "kind": "update",
+      "archive_status": "reconstructed_source_or_test_saved"
+    },
+    {
+      "path": "src/search/ebay.py",
+      "date": "2026-12-15T08:54:08Z",
+      "kind": "add",
+      "archive_status": "reconstructed_source_or_test_saved"
+    },
+    {
+      "path": "tests/test_ebay.py",
+      "date": "2026-12-15T08:54:08Z",
+      "kind": "add",
+      "archive_status": "reconstructed_source_or_test_saved"
+    },
+    {
+      "path": "src/search/queries.py",
+      "date": "2026-12-15T08:45:56Z",
+      "kind": "update",
+      "archive_status": "reconstructed_source_or_test_saved"
+    },
+    {
+      "path": "src/search/regional.py",
+      "date": "2026-12-15T08:45:56Z",
+      "kind": "update",
+      "archive_status": "reconstructed_source_or_test_saved"
+    },
+    {
+      "path": "src/search/qualify.py",
+      "date": "2026-12-15T08:45:56Z",
+      "kind": "update",
+      "archive_status": "source_not_saved_access_denied"
+    },
+    {
+      "path": "src/search/pricing.py",
+      "date": "2026-12-15T08:45:56Z",
+      "kind": "update",
+      "archive_status": "reconstructed_source_or_test_saved"
+    },
+    {
+      "path": "src/search/qualify.py",
+      "date": "2026-12-15T08:45:56Z",
+      "kind": "update",
+      "archive_status": "source_not_saved_access_denied"
+    },
+    {
+      "path": "src/search/queries.py",
+      "date": "2026-12-15T08:45:56Z",
+      "kind": "update",
+      "archive_status": "reconstructed_source_or_test_saved"
+    },
+    {
+      "path": "src/search/qualify.py",
+      "date": "2026-12-15T08:45:56Z",
+      "kind": "update",
+      "archive_status": "source_not_saved_access_denied"
+    },
+    {
+      "path": "src/search/queries.py",
+      "date": "2026-12-15T08:45:56Z",
+      "kind": "update",
+      "archive_status": "reconstructed_source_or_test_saved"
+    },
+    {
+      "path": "src/dashboard.py",
+      "date": "2026-12-15T08:45:56Z",
+      "kind": "update",
+      "archive_status": "reconstructed_source_or_test_saved"
+    },
+    {
+      "path": "src/search/pricing.py",
+      "date": "2026-12-15",
+      "kind": "reconstructed shell here-string + later patch",
+      "archive_status": "reconstructed_source_or_test_saved"
+    }
+  ],
+  "validation": "AST parse passed for all 17 saved Python files; no runtime tests of partial archive"
+}

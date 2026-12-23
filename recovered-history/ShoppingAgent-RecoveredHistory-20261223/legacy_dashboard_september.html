@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shopping Agent</title>
+  <style>
+    :root { color-scheme: dark; --bg:#101214; --panel:#171a1f; --muted:#8d95a3; --text:#eef2f7; --line:#272c34; --accent:#4b8cff; --bad:#ff6868; --ok:#5bd48c; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Segoe UI, Arial, sans-serif; background:var(--bg); color:var(--text); }
+    header { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:18px 22px; border-bottom:1px solid var(--line); background:#0c0e11; position:sticky; top:0; z-index:5; }
+    h1 { margin:0; font-size:19px; font-weight:650; }
+    main { display:grid; grid-template-columns: 310px minmax(0,1fr); gap:14px; padding:14px; }
+    section, .card { background:var(--panel); border:1px solid var(--line); border-radius:8px; }
+    section { padding:14px; }
+    h2 { margin:0 0 12px; font-size:15px; }
+    label { display:block; margin:10px 0 5px; color:var(--muted); font-size:12px; }
+    input, textarea, select { width:100%; background:#0f1216; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:9px 10px; font:inherit; }
+    textarea { min-height:64px; resize:vertical; }
+    button { background:var(--accent); color:white; border:0; border-radius:6px; padding:9px 11px; cursor:pointer; font-weight:650; }
+    button.secondary { background:#242a33; }
+    button.warn { background:#7a4a18; }
+    button:disabled { opacity:.55; cursor:wait; }
+    .grid { display:grid; grid-template-columns: repeat(6, 1fr); gap:10px; margin-bottom:14px; }
+    .stat { padding:12px; background:var(--panel); border:1px solid var(--line); border-radius:8px; }
+    .stat strong { display:block; font-size:22px; }
+    .stat span, .muted { color:var(--muted); font-size:12px; }
+    .layout { display:grid; grid-template-columns: 1.15fr .85fr; gap:14px; }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th, td { border-bottom:1px solid var(--line); padding:8px; text-align:left; vertical-align:top; }
+    th { color:var(--muted); font-weight:600; }
+    .row-actions { display:flex; gap:6px; flex-wrap:wrap; }
+    .pill { display:inline-block; padding:3px 7px; border-radius:999px; background:#242a33; font-size:12px; color:#d9dee8; }
+    .ok { color:var(--ok); }
+    .bad { color:var(--bad); }
+    .preview, .activity { display:grid; gap:8px; }
+    .card { padding:10px; }
+    .message { white-space:pre-wrap; color:#d7deea; margin-top:8px; line-height:1.35; }
+    .top-actions { display:flex; gap:8px; flex-wrap:wrap; }
+    a { color:#8fbaff; overflow-wrap:anywhere; }
+    .candidate { margin:10px 0; padding:14px; }
+    .candidate h3 { margin:0 0 8px; font-size:15px; }
+    .candidate p { margin:8px 0; line-height:1.5; }
+    .warning { color:#eac17a; font-size:12px; }
+    .candidate summary { cursor:pointer; margin-top:10px; }
+    #searchStatus { margin-bottom:14px; line-height:1.5; }
+    #searchStatus progress { width:100%; margin-top:10px; }
+    #searchStatus .bad { overflow-wrap:anywhere; }
+    .source-options { display:flex; gap:12px; flex-wrap:wrap; margin:12px 0; }
+    .source-options label { color:var(--text); font-size:13px; margin:0; }
+    input[type=checkbox] { width:auto; }
+    #keyMessage { margin-top:8px; line-height:1.5; }
+    #previews { max-height:300px; overflow:auto; }
+    @media (max-width: 1100px) { main, .layout { grid-template-columns:1fr; } .grid { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Shopping Agent</h1>
+    <div class="top-actions">
+      <button class="secondary" onclick="refresh()">Обновить</button>
+      <button class="warn" onclick="act('approve-all', {})">Одобрить черновики</button>
+      <button onclick="act('send-one', {})">Отправить 1 одобренное</button>
+    </div>
+  </header>
+  <main>
+    <section>
+      <h2>Новое направление</h2>
+      <label>Название</label>
+      <input id="name" placeholder="Например: оборудование для кафе">
+      <label>Что ищем</label>
+      <textarea id="query" placeholder="Товар или направление, например: промышленные насосы"></textarea>
+      <label>Страны через запятую</label>
+      <input id="countries" placeholder="Пусто = 5 рынков по умолчанию">
+      <label>Базовая страна для выбора рынков</label>
+      <input id="origin_country" value="Russia">
+      <label>Страны-исключения</label>
+      <input id="exclude_countries" placeholder="Например: China,UAE">
+      <label>Бюджет</label>
+      <input id="max_price" type="number" min="1" placeholder="Без ограничения">
+      <label>Валюта</label>
+      <input id="currency" value="USD">
+      <label>Состояние</label>
+      <input id="condition" value="new">
+      <label>Оплата</label>
+      <input id="payment" value="USDT">
+      <div style="height:12px"></div>
+      <button onclick="createJob()">Добавить направление</button>
+      <div style="height:16px"></div>
+      <div id="readiness" class="muted"></div>
+      <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+      <h2>Подключение поиска</h2>
+      <p class="muted">Если публичный поиск ограничен, подключите Serper. Получите ключ в своём <a href="https://serper.dev/" target="_blank" rel="noopener noreferrer">аккаунте Serper</a> и введите здесь.</p>
+      <label for="searchKey">Ключ поиска — сохраняется только на компьютере</label>
+      <input id="searchKey" type="password" autocomplete="off" placeholder="Ключ Serper">
+      <button style="margin-top:10px" onclick="saveKey()">Сохранить ключ</button>
+      <div id="keyMessage" class="muted"></div>
+      <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+      <h3>Без ключа: SearXNG</h3>
+      <p class="muted">Можно подключить публичный сервер из <a href="https://searx.space/" target="_blank" rel="noopener noreferrer">каталога SearXNG</a> или свой сервер. У сервера должен быть включён JSON-формат; у публичных серверов он может быть отключён.</p>
+      <label for="searxngUrl">Адрес SearXNG — сохраняется только на компьютере</label>
+      <input id="searxngUrl" type="url" autocomplete="off" placeholder="https://адрес-сервера">
+      <button style="margin-top:10px" onclick="saveSearxng()">Подключить SearXNG</button>
+      <div id="searxngMessage" class="muted"></div>
+    </section>
+    <div>
+      <div class="grid" id="stats"></div>
+      <section id="searchStatus">Загрузка состояния поиска…</section>
+      <div class="source-options">
+        <label><input type="checkbox" value="web" name="source" checked> Сайты компаний</label>
+        <label><input type="checkbox" value="telegram" name="source" checked> Публичный Telegram</label>
+        <label><input type="checkbox" value="marketplaces" name="source" checked> Объявления и маркетплейсы</label>
+      </div>
+      <p class="muted">Поиск по открытым страницам в поисковой выдаче. Закрытые каналы и страницы с обязательным входом могут быть недоступны. Названия товаров переводятся через MyMemory; недоступный перевод отмечается в результатах.</p>
+      <div class="layout">
+        <section>
+          <h2>Направления</h2>
+          <div id="jobs"></div>
+        </section>
+        <section>
+          <h2>Поисковые запросы</h2>
+          <div id="previews" class="preview muted">«Как ищет» покажет запросы по странам и источникам.</div>
+        </section>
+      </div>
+      <div class="layout" style="margin-top:14px">
+        <section>
+          <h2>Найденные кандидаты</h2>
+          <p class="muted">Сверху — наиболее близкие к запросу. Балл отражает совпадение с описанием товара, а не надёжность компании.</p>
+          <div id="leads"></div>
+        </section>
+        <section>
+          <h2>Очередь и события</h2>
+          <div id="outbox"></div>
+          <h2 style="margin-top:18px">Что происходит</h2>
+          <div id="activity" class="activity"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <script>
+    let busy = false;
+    let searching = false;
+    let previewMode = 'run';
+    let lastLeadsJson = '';
+    function esc(x){ return String(x ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+    function safeLink(url, label){ try { const u=new URL(url); return ['http:','https:'].includes(u.protocol)?`<a href="${esc(u.href)}" target="_blank" rel="noopener noreferrer">${esc(label || url)}</a>`:esc(label || url); }catch{return esc(label || url);} }
+    function chosenSources(){return [...document.querySelectorAll('input[name=source]:checked')].map(x=>x.value);}
+    const sourceNames={web:'Сайты',telegram:'Telegram',marketplaces:'Площадки'};
+    const statusNames={running:'Поиск выполняется',completed:'Поиск завершён',partial:'Поиск завершён частично',failed:'Поиск не выполнен',interrupted:'Поиск прерван при перезапуске'};
+    async function api(path, options){
+      const r = await fetch(path, options);
+      const data = await r.json();
+      if(!data.ok) throw new Error(data.error || 'Ошибка');
+      return data;
+    }
+    async function refresh(){
+      const data = await api('/api/state');
+      render(data.state);
+    }
+    async function act(action, payload){
+      if(busy) return;
+      busy = true; document.querySelectorAll('button').forEach(b => b.disabled = true);
+      try{
+        const data = await api('/api/action', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({action, ...payload})});
+        if(data.result && data.result.previews) renderPreviews(data.result.previews);
+        if(data.result && data.result.search_plan) {previewMode='plan';renderSearchPlan(data.result.search_plan);}
+        if(data.result && data.result.started) previewMode='run';
+        await refresh();
+      }catch(e){ alert(e.message); await refresh().catch(()=>{}); }
+      finally{ busy = false; document.querySelectorAll('button').forEach(b => b.disabled = b.classList.contains('search-button') && searching); }
+    }
+    async function saveKey(){
+      const field=document.getElementById('searchKey');
+      try {
+        const data=await api('/api/action',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'save-search-key',key:field.value})});
+        field.value=''; document.getElementById('keyMessage').textContent=data.result.message; await refresh();
+      }catch(e){ document.getElementById('keyMessage').textContent=e.message; }
+    }
+    async function saveSearxng(){
+      const field=document.getElementById('searxngUrl');
+      try {
+        const data=await api('/api/action',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'save-searxng-url',url:field.value})});
+        field.value=''; document.getElementById('searxngMessage').textContent=data.result.message; await refresh();
+      }catch(e){ document.getElementById('searxngMessage').textContent=e.message; }
+    }
+    async function createJob(){
+      const val=id=>document.getElementById(id).value;
+      await act('create-job', {
+        name:val('name'), query:val('query'), countries:val('countries'), origin_country:val('origin_country'),
+        exclude_countries:val('exclude_countries'), max_price:val('max_price'),
+        currency:val('currency'), condition:val('condition'), payment:val('payment')
+      });
+    }
+    function render(s){
+      stats.innerHTML = Object.entries({Направления:s.counts.jobs, Кандидаты:s.counts.leads, 'Есть совпадения':s.counts.suitable, Черновики:s.counts.pending, Одобрено:s.counts.approved, Отправлено:s.counts.sent})
+        .map(([k,v]) => `<div class="stat"><strong>${v}</strong><span>${k}</span></div>`).join('');
+      readiness.innerHTML = `
+        Поиск: <b>${esc(s.search_provider.label)}</b><br>${esc(s.search_provider.note)}<br>
+        Telegram: <span class="${s.accounts.telegram.length?'ok':'bad'}">${s.accounts.telegram.length || 0} аккаунт(ов)</span><br>
+        9Proxy local API: <span class="${s.env.nineproxy_local_api?'ok':'bad'}">${s.env.nineproxy_local_api?'прописан':'не прописан'}</span>`;
+      const run=s.search_runs[0], d=run?.detail || {};
+      searching=s.search_runs.some(r=>r.status==='running');
+      searchStatus.innerHTML=run?`<b>${esc(statusNames[run.status] || run.status)} · направление #${run.job_id}</b>
+        <div>${esc(d.current || '')}</div><div class="muted">Запросов: ${d.queries_done || 0}/${d.queries_total || 0} · Проверено страниц-кандидатов: ${d.checked || 0} · Новых: ${d.added || 0} · С совпадениями: ${d.suitable || 0}</div>
+        ${(d.errors || []).map(e=>`<p class="bad">${esc(e)}</p>`).join('')}
+        ${run.status==='failed'?'<div>Добавьте ключ в разделе «Подключение поиска» слева и повторите запуск.</div>':''}
+        ${run.status==='running'?`<progress value="${d.queries_done || 0}" max="${d.queries_total || 1}"></progress>`:''}`:'Выберите направление и нажмите «Найти продавцов». Поиск сам не отправляет сообщения.';
+      if(previewMode==='run' && (d.queries || []).length) renderSearchPlan(d.queries);
+      jobs.innerHTML = `<table><tr><th>ID</th><th>Товар</th><th>Страны</th><th></th></tr>` + s.jobs.map(j => `
+        <tr><td>#${j.id}</td><td><b>${esc(j.name)}</b><br><span class="muted">${esc(j.query)}</span></td><td>${esc(j.countries || '5 рынков для ' + (j.origin_country || 'Russia'))}<br><span class="muted">исключить: ${esc(j.exclude_countries || '-')}</span></td>
+        <td><div class="row-actions">
+          <button class="secondary" onclick="act('discovery-plan',{job_id:${j.id},sources:chosenSources()})">Как ищет</button>
+          <button class="search-button" ${searching?'disabled':''} onclick="act('search-job',{job_id:${j.id},sources:chosenSources()})">Найти продавцов</button>
+          <button class="secondary" onclick="act('plan-outreach',{job_id:${j.id}})">Подготовить сообщения</button>
+        </div></td></tr>`).join('') + `</table>`;
+      const leadsJson=JSON.stringify(s.leads);
+      if(leadsJson!==lastLeadsJson){
+        const expanded=new Set([...leads.querySelectorAll('details[open]')].map(x=>x.dataset.detail));
+        const matched=s.leads.filter(l=>l.fit_label!=='unlikely'), other=s.leads.filter(l=>l.fit_label==='unlikely');
+        leads.innerHTML = matched.map(candidateCard).join('') || '<p class="muted">Подходящие кандидаты пока не найдены. Результаты появятся здесь по мере проверки.</p>';
+        if(other.length) leads.innerHTML+=`<details data-detail="unlikely"><summary>Слабое совпадение или не прошли фильтры: ${other.length}</summary>${other.map(candidateCard).join('')}</details>`;
+        leads.querySelectorAll('details').forEach(x=>x.open=expanded.has(x.dataset.detail));
+        lastLeadsJson=leadsJson;
+      }
+      outbox.innerHTML = `<table><tr><th>ID</th><th>Куда</th><th>Статус</th><th>Текст</th></tr>` + s.outbox.map(o => `
+        <tr><td>#${o.id}</td><td>${esc(o.channel)}/${esc(o.account_key)}<br><span class="muted">${esc(o.title)}</span></td><td><span class="pill">${esc(o.status)}</span></td><td>${esc(o.body).slice(0,220)}</td></tr>`).join('') + `</table>`;
+      activity.innerHTML = s.activity.map(a => `<div class="card"><span class="muted">${esc(a.time)}</span> <b class="${a.ok?'ok':'bad'}">${esc(a.event)}</b><div class="muted">${esc(a.detail)}</div></div>`).join('') || '<div class="muted">Пока событий нет.</div>';
+    }
+    function candidateCard(l){
+      const a=l.assessment || {}, labels={strong:'Хорошее совпадение',possible:'Нужна проверка',unlikely:'Слабое совпадение'}, types={manufacturer:'Производитель',supplier:'Продавец / поставщик',clinic:'Клиника / мастерская',marketplace:'Площадка / каталог',channel:'Telegram-источник',non_seller:'Информационная страница',unknown:'Тип не подтверждён'};
+      return `<article class="card candidate"><h3>${safeLink(l.url,l.title || l.source_domain)}</h3>
+        <span class="pill">${esc(labels[l.fit_label] || 'Не оценён')}${l.fit_score!=null?' · '+l.fit_score+'/100':''}</span> <span class="pill">${esc(types[l.seller_type] || 'Тип не подтверждён')}</span>
+        <p>${esc(l.country || 'Страна не подтверждена')} <span class="muted">· поиск по ${esc(l.query_country || '—')} · ${esc(sourceNames[a.source_kind] || 'Сайт')} · ${esc(l.search_provider || '—')}</span></p>
+        ${(a.fit_reasons || []).map(r=>`<div>• ${esc(r)}</div>`).join('')}
+        ${(a.warnings || []).map(w=>`<p class="warning">${esc(w)}</p>`).join('')}
+        <p class="muted">Контакты: ${esc([l.email,l.telegram_username?'@'+l.telegram_username:'',l.whatsapp?'WhatsApp '+l.whatsapp:''].filter(Boolean).join(' · ') || 'не найдены на прочитанной странице')}</p>
+        <details data-detail="candidate-${l.id}"><summary>Основания и источник</summary>${(a.evidence || []).map(e=>`<p>${esc(e.text)}<br>${safeLink(e.url,'Страница-источник')}</p>`).join('') || '<p class="muted">Нет подтверждающих фрагментов с сайта.</p>'}<p class="muted">${esc(l.snippet || '')}</p>${safeLink(l.url)}<p class="muted">Запрос: ${esc(a.search_query || '')}</p></details></article>`;
+    }
+    function renderPreviews(rows){
+      previews.innerHTML = rows.map(x => `<div class="card">
+        <b>${esc(x.title)}</b><br><span class="muted">${esc(x.url)}</span><br>
+        <span class="pill">${esc(x.language || 'en')}</span>
+        <span class="pill">${x.channel ? esc(x.channel + '/' + x.account_key) : 'нет готового аккаунта'}</span>
+        <div class="muted">TG @${esc(x.telegram_username || '-')} email ${esc(x.email || '-')}</div>
+        ${x.message ? `<div class="message">${esc(x.message)}</div>` : ''}
+      </div>`).join('') || '<div class="muted">Ничего не найдено.</div>';
+    }
+    function renderSearchPlan(rows){
+      previews.innerHTML = rows.map(x => `<div class="card">
+        <b>${esc(x.country)}</b>
+        <span class="pill">${esc(x.language)}</span>
+        <span class="pill">${esc(sourceNames[x.source] || 'Сайт')}</span>
+        <div class="message">${esc(x.query)}</div>
+        <div class="muted">${esc({pending:'Перевод будет выполнен при поиске',machine_translation:'Машинный перевод',unavailable:'Перевод недоступен — исходный запрос',original:'Исходный язык'}[x.translation_status] || '')}</div>
+      </div>`).join('') || '<div class="muted">Нет поисковых запросов.</div>';
+    }
+    refresh().catch(e=>searchStatus.textContent=e.message);
+    setInterval(()=>refresh().catch(()=>{}), 4000);
+  </script>
+</body>
+</html>
