@@ -50,6 +50,7 @@ def build():
     x=s.add_parser("dashboard");x.add_argument("--port",type=int,default=8765)
     x=s.add_parser("demo");x.add_argument("--port",type=int,default=8765);x.add_argument("--no-browser",action="store_true");x.add_argument("--no-server",action="store_true")
     x=s.add_parser("books-demo");x.add_argument("--port",type=int,default=8766);x.add_argument("--no-browser",action="store_true");x.add_argument("--no-server",action="store_true")
+    x=s.add_parser("supplier-demo");x.add_argument("--port",type=int,default=8767);x.add_argument("--no-browser",action="store_true");x.add_argument("--no-server",action="store_true")
     return p
 
 def main():
@@ -59,6 +60,9 @@ def main():
         run(a.port,open_browser=not a.no_browser,server=not a.no_server);return
     if a.cmd=="books-demo":
         from .books_demo import run
+        run(a.port,open_browser=not a.no_browser,server=not a.no_server);return
+    if a.cmd=="supplier-demo":
+        from .supplier_demo import run
         run(a.port,open_browser=not a.no_browser,server=not a.no_server);return
     offers.init_db()
     if a.cmd=="init-db": print("DB ready")
