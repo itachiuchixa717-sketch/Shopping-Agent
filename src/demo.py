@@ -32,6 +32,7 @@ def run(port=8765, open_browser=True, server=True):
     folder=Path(tempfile.mkdtemp(prefix="ShoppingAgent-demo-"))
     os.environ["SHOPPING_AGENT_DB"]=str(folder/"demo.db")
     os.environ["SHOPPING_AGENT_DEMO"]="1"
+    os.environ.pop("SHOPPING_AGENT_BOOKS_DEMO",None)
     jid=seed()
     print("DEMO DATA ONLY. Database:",folder/"demo.db",flush=True)
     for row in offers.list_offers(jid):
