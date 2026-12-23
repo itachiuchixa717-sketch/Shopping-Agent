@@ -23,6 +23,9 @@ def table(rows, job_id, token):
         out.append(f'<tr><td><a href="{h(x["url"])}" target="_blank" rel="noopener noreferrer">{h(x["title"])}</a><br>{details}</td><td>{h(x["price"])} {h(x["currency"])}</td><td>{h(x["shipping"])}</td><td>{h(x["total"])}</td><td>{h(LABELS[x["comparison"]])}</td><td>{form}</td></tr>')
     return '<table><thead><tr><th>Товар / источник</th><th>Цена</th><th>Доставка</th><th>Известный итог</th><th>Сравнение</th><th>Решение</th></tr></thead><tbody>'+''.join(out)+'</tbody></table>' if out else '<p>Нет предложений. Добавьте ссылку и цену вручную либо используйте настроенный поиск.</p>'
 def render(token, selected=None, message=""):
+    if env("SHOPPING_AGENT_SUPPLIER_DEMO"):
+        from .supplier_dashboard import render as supplier_render
+        return supplier_render(token,selected,message)
     jobs=db.list_jobs()
     job=db.get_job(selected) if selected else (jobs[0] if jobs else None)
     tab="".join(f'<a href="/?job={x["id"]}">{h(x["name"])} ({h(x["currency"])})</a>' for x in jobs)
@@ -103,6 +106,10 @@ def serve(port=8765, *, ready=None):
                 def get(name,default=""):return values.get(name,[default])[0]
                 if not secrets.compare_digest(get("token").encode("utf-8"),token.encode("ascii")):return self.send_page(403,"Forbidden")
                 action=get("action")
+                if env("SHOPPING_AGENT_SUPPLIER_DEMO"):
+                    from .supplier_dashboard import handle
+                    jid,message=handle(get)
+                    self.send_page(200,render(token,jid,message));return
                 books_mode=bool(env("SHOPPING_AGENT_BOOKS_DEMO"))
                 if books_mode and action not in {"apple-books","review"}:raise ValueError("Only public book lookup and review are enabled")
                 if action=="job":

@@ -19,6 +19,7 @@ def run(port=8766,open_browser=True,server=True):
     os.environ["SHOPPING_AGENT_DB"]=str(folder/"live-books.db")
     # Keep Serper and all generic fixture paths disabled.
     os.environ["SHOPPING_AGENT_DEMO"]="1"
+    os.environ.pop("SHOPPING_AGENT_SUPPLIER_DEMO",None)
     os.environ["SHOPPING_AGENT_BOOKS_DEMO"]="1"
     seed()
     print("LIVE BOOKS DEMO ONLY. No startup request. Database:",folder/"live-books.db",flush=True)
